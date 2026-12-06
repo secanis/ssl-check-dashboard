@@ -1,8 +1,8 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
-  selector: 'app-logout-icon',
-  template: `
+    selector: 'app-logout-icon',
+    template: `
     <svg
       height="21"
       viewBox="0 0 21 21"
@@ -25,7 +25,9 @@ import { Component, OnInit } from '@angular/core';
       </g>
     </svg>
   `,
-  styles: [],
+    styles: [],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class LogoutIconComponent {
   constructor() {}

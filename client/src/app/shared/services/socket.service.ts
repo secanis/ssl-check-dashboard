@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { ApplicationRef, Injectable } from '@angular/core';
 
 import { SocketIoConfig, Socket } from 'ngx-socket-io';
 import { AuthRepository } from 'src/app/state/auth.repository';
@@ -10,7 +10,8 @@ import { getUrlConfig } from '../url';
 export class SocketService {
   constructor(
     private authRepo: AuthRepository,
-    private dataRepo: DataRepository
+    private dataRepo: DataRepository,
+    private appRef: ApplicationRef
   ) {}
 
   createAsync(token: string) {
@@ -27,7 +28,7 @@ export class SocketService {
       },
     };
 
-    const socket = new Socket(socketConfig);
+    const socket = new Socket(socketConfig, this.appRef);
 
     socket.on('connect', () => {
       socket.emit('events');

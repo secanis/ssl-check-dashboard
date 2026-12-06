@@ -1,8 +1,8 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
-  selector: 'app-badge',
-  template: `
+    selector: 'app-badge',
+    template: `
     <div
       [attr.class]="
         (success ? 'bg-success' : 'bg-' + errorColor) +
@@ -11,7 +11,9 @@ import { Component, Input } from '@angular/core';
       [title]="errorText ? errorText : 'valid'"
     ></div>
   `,
-  styles: [],
+    styles: [],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class BadgeComponent {
   @Input('success') success: boolean = false;

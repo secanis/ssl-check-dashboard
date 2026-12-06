@@ -1,13 +1,15 @@
-import { Component, EventEmitter } from '@angular/core';
+import { Component, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 import { AppRepository } from 'src/app/state/app.repository';
 import { DataRepository } from '../../state/data.repository';
 import { Observable } from 'rxjs';
 import { State } from '../../../../../server/src/types';
 
 @Component({
-  selector: 'app-app-layout',
-  templateUrl: './app-layout.component.html',
-  styleUrls: ['./app-layout.component.css'],
+    selector: 'app-app-layout',
+    templateUrl: './app-layout.component.html',
+    styleUrls: ['./app-layout.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class AppLayoutComponent {
   changeMinimized$ = new EventEmitter<boolean>();

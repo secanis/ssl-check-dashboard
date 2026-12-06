@@ -1,10 +1,12 @@
-<app-ssl-grid
-  *ngIf="(showGrid$ | async)!"
-  [data]="(data$ | async)!"
-  [minimized]="(minimized$ | async)!"
-></app-ssl-grid>
-<app-ssl-table
-  *ngIf="!(showGrid$ | async)!"
-  [data]="(data$ | async)!"
-  [minimized]="(minimized$ | async)!"
-></app-ssl-table>
+@if ((showGrid$ | async)!) {
+  <app-ssl-grid
+    [data]="(data$ | async)!"
+    [minimized]="(minimized$ | async)!"
+  ></app-ssl-grid>
+}
+@if (!(showGrid$ | async)!) {
+  <app-ssl-table
+    [data]="(data$ | async)!"
+    [minimized]="(minimized$ | async)!"
+  ></app-ssl-table>
+}

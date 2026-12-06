@@ -1,8 +1,8 @@
 import { Injectable, Logger, OnApplicationShutdown } from '@nestjs/common';
-
 import { Server } from 'socket.io';
-import { SslCheck, SslCheckState, SslError } from '../types';
-import { getSSLCertificateInfo } from './cert-check';
+
+import { SslCheck, SslCheckState, SslError } from '../types.js';
+import { getSSLCertificateInfo } from './cert-check.js';
 
 @Injectable()
 export class DataService implements OnApplicationShutdown {
@@ -42,7 +42,11 @@ export class DataService implements OnApplicationShutdown {
         setInterval(async () => {
             if (this.currentState.queue.size > 0) {
                 const iterator = this.currentState.queue.values();
-                const hostnameToProcess = iterator.next().value;
+                const next = iterator.next();
+                if (next.done) {
+                    return;
+                }
+                const hostnameToProcess = next.value;
                 this.removeFromQueue(hostnameToProcess);
                 this.logger.log(`hostname checked: ${hostnameToProcess}`);
 

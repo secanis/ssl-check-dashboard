@@ -1,8 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
-  selector: 'app-bell-icon',
-  template: `
+    selector: 'app-bell-icon',
+    template: `
     <svg
       height="21"
       viewBox="0 0 21 21"
@@ -19,7 +19,9 @@ import { Component } from '@angular/core';
       />
     </svg>
   `,
-  styles: [],
+    styles: [],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class BellIconComponent {
   constructor() {}

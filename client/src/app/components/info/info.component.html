@@ -5,12 +5,12 @@
     [attr.class]="
       'btn rounded-lg hover:text-white border-none ' + (pulseColor$ | async)
     "
-  >
+    >
     <app-bell-icon></app-bell-icon>
   </button>
   <div
     class="menu dropdown-content fixed top-16 right-0 bg-base-300 p-4 w-64 rounded-box shadow-xl"
-  >
+    >
     <div class="text-base-content text-sm w-full flex justify-between my-2">
       <app-badge [success]="!!state?.connected"></app-badge>
       <span class="flex-1 inline-block pl-2 font-bold">{{
@@ -39,11 +39,12 @@
         errors.length === 0 ? "No Errors" : "Errors"
       }}</span>
       <span class="block">
-        <app-chip
-          *ngFor="let e of errors"
-          [text]="e.host"
-          [title]="e.message"
-        ></app-chip>
+        @for (e of errors; track e) {
+          <app-chip
+            [text]="e.host"
+            [title]="e.message"
+          ></app-chip>
+        }
       </span>
       <span class="flex-1"></span>
     </div>

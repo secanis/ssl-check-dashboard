@@ -1,6 +1,7 @@
 import * as https from 'https';
 import validator from 'validator';
-import { SslCheck, SslCheckState } from '../types';
+
+import { SslCheck, SslCheckState } from '../types.js';
 
 const getDaysBetween = (validFrom: Date, validTo: Date) => {
     return Math.round(Math.abs(+validFrom - +validTo) / 8.64e7);

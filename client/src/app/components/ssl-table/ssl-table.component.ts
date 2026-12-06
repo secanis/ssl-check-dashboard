@@ -1,11 +1,13 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { SslHelper } from 'src/app/shared/helper';
 import { SslCheck, SslCheckState } from '../../../../../server/src/types';
 
 @Component({
-  selector: 'app-ssl-table',
-  templateUrl: './ssl-table.component.html',
-  styleUrls: ['./ssl-table.component.css'],
+    selector: 'app-ssl-table',
+    templateUrl: './ssl-table.component.html',
+    styleUrls: ['./ssl-table.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class SslTableComponent implements OnInit {
   @Input('data') data: SslCheck[] | null = [];

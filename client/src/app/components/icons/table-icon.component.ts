@@ -1,8 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
-  selector: 'app-table-icon',
-  template: `
+    selector: 'app-table-icon',
+    template: `
     <svg
       xmlns="http://www.w3.org/2000/svg"
       width="21"
@@ -20,7 +20,9 @@ import { Component } from '@angular/core';
       ></path>
     </svg>
   `,
-  styles: [],
+    styles: [],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class TableIconComponent {
   constructor() {}

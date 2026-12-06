@@ -1,13 +1,13 @@
+import { Logger, LogLevel } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import { NestFactory } from '@nestjs/core';
 import {
     FastifyAdapter,
     NestFastifyApplication,
 } from '@nestjs/platform-fastify';
-
-import { AppModule } from './app.module';
-import { ConfigService } from '@nestjs/config';
-import { Logger, LogLevel } from '@nestjs/common';
 import { setupGracefulShutdown } from 'nestjs-graceful-shutdown';
+
+import { AppModule } from './app.module.js';
 
 const allLogLevels: LogLevel[] = [
     'verbose',
@@ -39,7 +39,7 @@ async function bootstrap() {
     setupGracefulShutdown({ app });
 
     logger.debug(`Server running on port ${configService.get<number>('port')}`);
-    await app.listen(configService.get<number>('port')!);
+    await app.listen(configService.get<number>('port')!, '0.0.0.0');
 }
 
 bootstrap();

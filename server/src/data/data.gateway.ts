@@ -1,3 +1,4 @@
+import { Logger } from '@nestjs/common';
 import {
     ConnectedSocket,
     MessageBody,
@@ -7,12 +8,11 @@ import {
     WebSocketGateway,
     WebSocketServer,
 } from '@nestjs/websockets';
-import { Logger } from '@nestjs/common';
 import { Server, Socket } from 'socket.io';
 
-import { DataService } from './data.service';
-import { WS_PATH } from '../types';
-import { AuthService } from '../auth/auth.service';
+import { AuthService } from '../auth/auth.service.js';
+import { WS_PATH } from '../types.js';
+import { DataService } from './data.service.js';
 
 @WebSocketGateway({
     cors: { origin: '*' },

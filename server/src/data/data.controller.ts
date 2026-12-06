@@ -2,9 +2,9 @@ import { Controller, Get, Logger, UseGuards } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { CronJob } from 'cron';
 
-import { SslCheck } from '../types';
-import { DataService } from './data.service';
-import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
+import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
+import { SslCheck } from '../types.js';
+import { DataService } from './data.service.js';
 
 @UseGuards(JwtAuthGuard)
 @Controller()

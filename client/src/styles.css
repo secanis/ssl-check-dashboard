@@ -1,4 +1,17 @@
 /* You can add global styles to this file, and also import other style files */
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@plugin "daisyui" {
+  themes: light --default, dark --prefersdark;
+}
+
+/* Classes built dynamically in TypeScript, so the scanner cannot see them */
+@source inline("bg-red-{100,200,500}");
+@source inline("bg-blue-{100,200,500}");
+@source inline("bg-gray-{100,500,700}");
+@source inline("text-red-500");
+@source inline("text-blue-500");
+@source inline("text-white");
+@source inline("hover:bg-gray-100");
+@source inline("bg-white");
+@source inline("animate-pulse");

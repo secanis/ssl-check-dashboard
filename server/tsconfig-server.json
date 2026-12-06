@@ -1,15 +1,16 @@
 {
     "compilerOptions": {
-        "module": "commonjs",
+        "module": "nodenext",
+        "moduleResolution": "nodenext",
         "declaration": true,
         "removeComments": true,
         "emitDecoratorMetadata": true,
         "experimentalDecorators": true,
         "allowSyntheticDefaultImports": true,
-        "target": "es2017",
+        "target": "es2022",
         "sourceMap": true,
         "outDir": "./.nest",
-        "baseUrl": "./",
+        "rootDir": "./src",
         "incremental": true,
         "esModuleInterop": true
     }

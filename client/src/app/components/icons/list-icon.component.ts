@@ -1,8 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
-  selector: 'app-list-icon',
-  template: `
+    selector: 'app-list-icon',
+    template: `
     <svg
       xmlns="http://www.w3.org/2000/svg"
       width="21"
@@ -23,7 +23,9 @@ import { Component } from '@angular/core';
       <line x1="3" y1="18" x2="3.01" y2="18"></line>
     </svg>
   `,
-  styles: [],
+    styles: [],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class ListIconComponent {
   constructor() {}

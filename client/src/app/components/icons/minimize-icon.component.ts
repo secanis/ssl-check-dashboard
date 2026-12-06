@@ -1,8 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
-  selector: 'app-minimize-icon',
-  template: `
+    selector: 'app-minimize-icon',
+    template: `
     <svg
       xmlns="http://www.w3.org/2000/svg"
       width="21"
@@ -20,7 +20,9 @@ import { Component } from '@angular/core';
       <line x1="3" y1="21" x2="10" y2="14" />
     </svg>
   `,
-  styles: [],
+    styles: [],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class MinimizeIconComponent {
   constructor() {}

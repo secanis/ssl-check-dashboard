@@ -1,8 +1,8 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
-  selector: 'app-remaining-days',
-  template: `
+    selector: 'app-remaining-days',
+    template: `
     <div class="text-sm">
       <span
         [title]="
@@ -19,7 +19,9 @@ import { Component, Input, OnInit } from '@angular/core';
       </span>
     </div>
   `,
-  styles: [],
+    styles: [],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class RemainingDaysComponent implements OnInit {
   @Input('daysRemaining') daysRemaining: number = 0;
