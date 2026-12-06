@@ -75,3 +75,6 @@ server/src/environment/environment.dev.ts
 
 
 
+
+# typescript incremental build info
+*.tsbuildinfo

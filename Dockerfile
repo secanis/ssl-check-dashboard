@@ -1,5 +1,5 @@
 # basic
-FROM node:alpine AS builder-basic
+FROM node:24-alpine AS builder-basic
 
 RUN apk update \
     && apk add --no-cache --virtual build-dependencies build-base openssl libgcc \
@@ -20,11 +20,11 @@ WORKDIR /build
 
 COPY . .
 WORKDIR /build/server
-RUN npm ci --force
+RUN npm ci
 RUN npm run build
 
 # final image build
-FROM node:slim
+FROM node:24-slim
 LABEL maintainer=support@secanis.ch
 
 WORKDIR /app
