@@ -11,7 +11,6 @@
         "sourceMap": true,
         "outDir": "./.nest",
         "rootDir": "./src",
-        "incremental": true,
         "esModuleInterop": true
     }
 }
